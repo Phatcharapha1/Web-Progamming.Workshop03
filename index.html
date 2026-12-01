@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHÉRIE | Product Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="js/app.js" defer></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cherry: #9f1239;
+    --dark: #650d29;
+    --red: #c52d55;
+    --pink: #f8e5eb;
+    --cream: #fffaf8;
+    --gold: #bd9272;
+    --text: #49313a;
+    --muted: #a18a91;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: #f8f1f2;
+    color: var(--text);
+    padding: 30px 18px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* TOP NAVIGATION */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: white;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    border: 1px solid #f0dce2;
+}
+
+.logo {
+    color: var(--cherry);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.nav-label {
+    background: var(--pink);
+    color: var(--cherry);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 11px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #650d29, #a71945, #cc4668);
+    padding: 45px 40px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "CHÉRIE";
+    position: absolute;
+    right: 20px;
+    bottom: -25px;
+    font-size: 105px;
+    font-weight: 700;
+    color: rgba(255,255,255,.07);
+    letter-spacing: 8px;
+}
+
+.hero small {
+    color: #f2c5d1;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.hero h1 {
+    font-size: 31px;
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.hero p {
+    color: #f8dce4;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: #f3d7c9;
+    color: #76213b;
+    padding: 7px 17px;
+    border-radius: 5px;
+    margin-top: 17px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* SECTION */
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.section-title span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* SUMMARY */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    border: 1px solid #f0dce2;
+    position: relative;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(130, 25, 58, .08);
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: var(--pink);
+    color: var(--cherry);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card span {
+    display: block;
+    color: var(--dark);
+    font-size: 27px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* CONTENT GRID */
+.main-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #f0dce2;
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-bottom: 23px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f3e5e9;
+}
+
+.panel-heading h2 {
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* FORM */
+#productForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    color: #704452;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    background: #fffafa;
+    border: 1px solid #ead5dc;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(197,45,85,.08);
+}
+
+input::placeholder {
+    color: #c4afb5;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(120deg, #8d1236, #c52d55);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: var(--dark);
+    box-shadow: 0 6px 15px rgba(159,18,57,.2);
+    transform: translateY(-2px);
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 12px;
+    min-height: 20px;
+    color: var(--cherry);
+}
+
+/* TABLE */
+.table-panel {
+    overflow: hidden;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 530px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #78132f;
+    color: white;
+}
+
+th {
+    padding: 15px 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+td {
+    padding: 15px 10px;
+    text-align: center;
+    font-size: 12px;
+    border-bottom: 1px solid #f1e5e8;
+}
+
+tbody tr:nth-child(even) {
+    background: #fff7f8;
+}
+
+tbody tr:hover {
+    background: #fce9ee;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 30px 10px 10px;
+    color: #a58c95;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer strong {
+    color: var(--cherry);
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 12px 9px;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .hero::after {
+        font-size: 55px;
+    }
+
+    .summary {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 16px 12px;
+    }
+
+    .stat-card span {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 19px 14px;
+    }
+
+    .navbar {
+        padding: 13px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <div class="logo">
+            CHÉRIE.
+            <small>PRODUCT STUDIO</small>
+        </div>
+        <div class="nav-label">✦ ADMIN DASHBOARD</div>
+    </nav>
+
+    <header class="hero">
+        <small>WELCOME TO CHÉRIE</small>
+        <h1>ระบบจัดการสินค้า</h1>
+        <p>
+            จัดการสินค้าอย่างมีสไตล์<br>
+            ตรวจสอบจำนวน คำนวณมูลค่า และติดตามสถานะสินค้า
+        </p>
+        <span class="hero-tag">PRODUCT MANAGEMENT · 2026</span>
+    </header>
+
+    <!-- SUMMARY -->
+    <div class="section-title">
+        <h2>ภาพรวมคลังสินค้า</h2>
+        <span>OVERVIEW</span>
+    </div>
+
+    <section class="summary">
+
+        <div class="stat-card">
+            <div class="stat-icon">▦</div>
+            <p>รายการสินค้าทั้งหมด</p>
+            <span id="count">0</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">◈</div>
+            <p>จำนวนสินค้าคงเหลือ</p>
+            <span id="units">0</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">฿</div>
+            <p>มูลค่าสินค้ารวม</p>
+            <span id="total">0</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">!</div>
+            <p>สินค้าใกล้หมด</p>
+            <span id="lowStock">0</span>
+        </div>
+
+    </section>
+
+    <!-- MAIN -->
+    <div class="main-grid">
+
+        <!-- FORM -->
+        <section class="panel">
+
+            <div class="panel-heading">
+                <h2>＋ เพิ่มสินค้าใหม่</h2>
+                <p>ADD NEW PRODUCT</p>
+            </div>
+
+            <form id="productForm">
+
+                <div class="form-group">
+                    <label for="name">ชื่อสินค้า</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="กรอกชื่อสินค้า"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="price">ราคาสินค้า (บาท)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        placeholder="0.00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">จำนวนสินค้า (ชิ้น)</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        placeholder="0"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="submitButton">
+                    + บันทึกข้อมูลสินค้า
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <!-- TABLE -->
+        <section class="panel table-panel">
+
+            <div class="panel-heading">
+                <h2>รายการสินค้า</h2>
+                <p>PRODUCT INVENTORY</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ชื่อสินค้า</th>
+                            <th>ราคา</th>
+                            <th>จำนวน</th>
+                            <th>มูลค่ารวม</th>
+                            <th>สถานะ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productList"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <strong>CHÉRIE PRODUCT STUDIO</strong>
+        <br>
+        Elegant Inventory Management System
+        <br>
+        © 2026 ALL RIGHTS RESERVED
+    </footer>
+
+</div>
+
+</body>
+</html>
